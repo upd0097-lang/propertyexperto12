@@ -1,284 +1,363 @@
 
 "use client";
 
-import { useState } from "react";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  CheckCircle2,
-  Crown,
-  Menu,
-  X,
-  Building2,
-  Camera,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import { useMemo, useState } from "react";
 
-const plans = [
+const properties = [
   {
-    name: "Starter",
-    price: "999",
-    listings: "1 active listing",
-    photos: "10 photos per property",
-    features: [
-      "Personal owner or broker profile",
-      "Customer enquiries",
-      "Property photo uploads",
-      "Standard listing visibility",
-      "Basic listing management",
-    ],
+    id: 1,
+    title: "Luxury 4 BHK Apartment",
+    location: "Golf Course Road, Gurgaon",
+    price: "₹4.85 Cr",
+    type: "Buy",
+    beds: "4 Beds",
+    area: "2,850 sq.ft.",
+    image:
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000",
+    tag: "Featured",
   },
   {
-    name: "Professional",
-    price: "2,499",
-    listings: "10 active listings",
-    photos: "20 photos per property",
-    popular: true,
-    features: [
-      "Professional broker profile",
-      "Customer enquiry management",
-      "Multiple photo uploads",
-      "Featured listing eligibility",
-      "Priority listing support",
-      "Performance insights",
-    ],
+    id: 2,
+    title: "Contemporary Designer Villa",
+    location: "DLF Phase 2, Gurgaon",
+    price: "₹8.2 Cr",
+    type: "Buy",
+    beds: "5 Beds",
+    area: "4,200 sq.ft.",
+    image:
+      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1000",
+    tag: "Premium",
   },
   {
-    name: "Elite",
-    price: "4,999",
-    listings: "30 active listings",
-    photos: "30 photos per property",
-    features: [
-      "Premium business profile",
-      "Advanced enquiry management",
-      "Multiple photo uploads",
-      "Premium visibility eligibility",
-      "Priority support",
-      "Advanced listing insights",
-      "Premium placement eligibility",
-    ],
+    id: 3,
+    title: "Modern 3 BHK Residence",
+    location: "Sector 150, Noida",
+    price: "₹38,000 / month",
+    type: "Rent",
+    beds: "3 Beds",
+    area: "1,850 sq.ft.",
+    image:
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000",
+    tag: "New",
   },
 ];
 
-export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
-  const [email, setEmail] = useState("");
-  const [name, setName] = useState("");
-  const [role, setRole] = useState("Property Owner");
+const plans = [
+  {
+    name: "Essential",
+    price: "Free",
+    description: "Get started with property listing.",
+    features: ["Create your profile", "Basic property listing", "Standard visibility"],
+  },
+  {
+    name: "Priority",
+    price: "₹2,499",
+    period: "/ month",
+    description: "For active owners and brokers.",
+    features: ["Priority listing placement", "More property photos", "Featured profile", "Enquiry management"],
+    featured: true,
+  },
+  {
+    name: "Signature",
+    price: "₹9,999",
+    period: "/ month",
+    description: "For premium property professionals.",
+    features: ["Premium listing visibility", "Dedicated profile showcase", "Priority support", "Advanced promotion"],
+  },
+];
+
+export default function HomePage() {
+  const [purpose, setPurpose] = useState("Buy");
+  const [location, setLocation] = useState("");
+  const [keyword, setKeyword] = useState("");
+
+  const filteredProperties = useMemo(() => {
+    return properties.filter((property) => {
+      const matchesPurpose = property.type === purpose;
+      const matchesLocation =
+        !location ||
+        property.location.toLowerCase().includes(location.toLowerCase());
+      const matchesKeyword =
+        !keyword ||
+        property.title.toLowerCase().includes(keyword.toLowerCase());
+
+      return matchesPurpose && matchesLocation && matchesKeyword;
+    });
+  }, [purpose, location, keyword]);
 
   return (
     <main>
-      <nav className="navbar">
-        <a href="#" className="brand">
-          <span className="brand-icon">P</span>
-          PROPERTY EXPERTO<span className="brand-dot">.</span>
+      <header className="site-header">
+        <a href="/" className="brand">
+          PROPERTY<span>EXPERTO</span>
+          <small>PROPERTY. WITH PERSPECTIVE.</small>
         </a>
 
-        <div className={`nav-links ${menuOpen ? "open" : ""}`}>
-          <a href="#properties" onClick={() => setMenuOpen(false)}>Properties</a>
-          <a href="#membership" onClick={() => setMenuOpen(false)}>Membership</a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+        <nav className="main-nav">
+          <a href="#properties">Explore</a>
+          <a href="#membership">Membership</a>
+          <a href="#advertise">Advertise</a>
+          <a href="#about">About</a>
+        </nav>
+
+        <div className="header-actions">
+          <a className="login-link" href="#join">Log in</a>
+          <a className="button button-dark" href="#join">List your property ↗</a>
         </div>
+      </header>
 
-        <a href="#membership" className="nav-cta">List your property <ArrowUpRight size={16}/></a>
-        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)}>
-          {menuOpen ? <X/> : <Menu/>}
-        </button>
-      </nav>
-
-      <section className="hero" id="properties">
+      <section className="hero">
+        <div className="hero-image" />
         <div className="hero-content">
-          <p className="eyebrow">REAL ESTATE, REIMAGINED</p>
-          <h1>Find a place<br/>to <em>belong.</em></h1>
-          <p className="hero-description">
-            Discover exceptional properties. Connect with trusted owners
-            and brokers. Experience real estate differently.
-          </p>
-          <div className="hero-actions">
-            <a href="#membership" className="primary-btn">List your property <ArrowRight size={17}/></a>
-            <a href="#about" className="text-btn">Discover more ↗</a>
+          <div className="eyebrow light-eyebrow">
+            <span /> A MORE CONSIDERED WAY TO FIND PROPERTY
           </div>
-        </div>
-        <div className="hero-image">
-          <div className="hero-image-label">A NEW PERSPECTIVE ON PROPERTY</div>
-        </div>
-        <div className="hero-bottom">
-          <span>01 — DISCOVER</span>
-          <span>GURGAON · INDIA</span>
+
+          <h1>
+            Find a place.
+            <br />
+            Discover a <em>possibility.</em>
+          </h1>
+
+          <p>
+            Exceptional homes, considered spaces and better property
+            decisions. Explore a curated marketplace built around you.
+          </p>
+
+          <div className="search-panel">
+            <div className="search-tabs">
+              {["Buy", "Rent", "Commercial"].map((item) => (
+                <button
+                  key={item}
+                  className={purpose === item ? "active" : ""}
+                  onClick={() => setPurpose(item)}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+
+            <div className="search-fields">
+              <label>
+                LOCATION
+                <input
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  placeholder="Gurgaon, Delhi, Noida..."
+                />
+              </label>
+
+              <label>
+                PROPERTY
+                <input
+                  value={keyword}
+                  onChange={(e) => setKeyword(e.target.value)}
+                  placeholder="Apartment, villa..."
+                />
+              </label>
+
+              <button
+                className="button button-orange search-button"
+                onClick={() =>
+                  document.getElementById("properties")?.scrollIntoView({
+                    behavior: "smooth",
+                  })
+                }
+              >
+                Search properties ↗
+              </button>
+            </div>
+          </div>
+
+          <div className="hero-footnote">
+            <span>01 — CURATED DISCOVERY</span>
+            <span>DELHI NCR · GURGAON · NOIDA</span>
+          </div>
         </div>
       </section>
 
-      <section className="intro" id="about">
-        <p className="eyebrow">THE PROPERTY EXPERTO EXPERIENCE</p>
-        <h2>Real estate deserves<br/>a <em>better experience.</em></h2>
-        <p>
-          A modern property marketplace designed to bring buyers,
-          renters, owners and brokers together.
+      <section className="trust-strip">
+        <span>PROPERTY, WITHOUT THE NOISE.</span>
+        <span>Thoughtfully presented</span>
+        <span>Built for real decisions</span>
+        <span>Made for modern India</span>
+      </section>
+
+      <section className="section" id="properties">
+        <div className="section-heading">
+          <div>
+            <div className="eyebrow">THE PROPERTY EDIT</div>
+            <h2>Spaces worth <em>discovering.</em></h2>
+            <p>
+              A considered selection of properties across the most
+              sought-after neighbourhoods.
+            </p>
+          </div>
+          <a className="text-link" href="/buy">Explore all properties ↗</a>
+        </div>
+
+        <div className="property-grid">
+          {filteredProperties.length > 0 ? (
+            filteredProperties.map((property) => (
+              <article className="property-card" key={property.id}>
+                <div className="property-image">
+                  <img src={property.image} alt={property.title} />
+                  <span className="property-tag">{property.tag}</span>
+                  <button className="save-button" aria-label="Save property">
+                    ♡
+                  </button>
+                </div>
+                <div className="property-info">
+                  <div className="property-price">{property.price}</div>
+                  <h3>{property.title}</h3>
+                  <p className="property-location">⌖ {property.location}</p>
+                  <div className="property-meta">
+                    <span>{property.beds}</span>
+                    <span>{property.area}</span>
+                    <span>{property.type}</span>
+                  </div>
+                </div>
+              </article>
+            ))
+          ) : (
+            <p>No sample properties match those filters. Try another search.</p>
+          )}
+        </div>
+        <p className="demo-note">
+          Sample listings for design preview. Real listings will appear after
+          the property database is connected.
         </p>
       </section>
 
-      <section className="membership" id="membership">
+      <section className="locality-section">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">GROW WITH PROPERTY EXPERTO</p>
-            <h2>Your properties.<br/><em>Your potential.</em></h2>
+            <div className="eyebrow">EXPLORE BY LOCATION</div>
+            <h2>Know the <em>neighbourhood.</em></h2>
           </div>
-          <p className="section-description">
-            Put your properties in front of people looking for their
-            next home or investment. Choose a membership that suits
-            your business.
-          </p>
+          <p>Find the right address, not just the right property.</p>
         </div>
 
-        <div className="plans">
-          {plans.map((plan, index) => (
-            <article className={`plan-card ${plan.popular ? "featured" : ""}`} key={plan.name}>
-              {plan.popular && <div className="popular-tag"><Sparkles size={13}/> MOST POPULAR</div>}
-              <div className="plan-number">0{index + 1} / MEMBERSHIP</div>
-              <h3>{plan.name}</h3>
-              <div className="price">
-                <span>₹</span>{plan.price}
-                <small> / month</small>
-              </div>
-              <p className="plan-summary">{plan.listings} · {plan.photos}</p>
-              <div className="plan-divider"/>
-              <ul>
-                {plan.features.map(feature => (
-                  <li key={feature}><Check size={16}/>{feature}</li>
-                ))}
-              </ul>
-              <button className={plan.popular ? "plan-btn filled" : "plan-btn"}
-                onClick={() => setSelectedPlan(plan.name)}>
-                Choose {plan.name} <ArrowUpRight size={16}/>
-              </button>
+        <div className="locality-grid">
+          {[
+            ["Golf Course Road", "GURGAON", "01"],
+            ["DLF Phase 1–5", "GURGAON", "02"],
+            ["Sector 150", "NOIDA", "03"],
+            ["Greater Kailash", "NEW DELHI", "04"],
+          ].map(([name, city, number]) => (
+            <a href="/buy" className="locality-item" key={number}>
+              <span>{number} / {city}</span>
+              <h3>{name}</h3>
+              <b>↗</b>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="value-section" id="about">
+        <div className="value-intro">
+          <div className="eyebrow light-eyebrow">THE EXPERTO DIFFERENCE</div>
+          <h2>
+            Property is personal.
+            <br />
+            Finding it should <em>feel that way.</em>
+          </h2>
+        </div>
+        <div className="value-grid">
+          <div>
+            <span>01</span>
+            <h3>Curated discovery</h3>
+            <p>Explore thoughtfully presented properties instead of endless noise.</p>
+          </div>
+          <div>
+            <span>02</span>
+            <h3>Better information</h3>
+            <p>Clear property details, photographs and useful neighbourhood context.</p>
+          </div>
+          <div>
+            <span>03</span>
+            <h3>Direct connections</h3>
+            <p>Bring property seekers and listing professionals closer together.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="membership-section" id="membership">
+        <div className="section-heading">
+          <div>
+            <div className="eyebrow">GROW WITH EXPERTO</div>
+            <h2>Your listings. <em>More visibility.</em></h2>
+            <p>
+              Membership options for property owners and brokers who want
+              to showcase their properties.
+            </p>
+          </div>
+        </div>
+
+        <div className="plan-grid">
+          {plans.map((plan) => (
+            <article
+              className={`plan-card ${plan.featured ? "plan-featured" : ""}`}
+              key={plan.name}
+            >
+              <div className="eyebrow">{plan.name.toUpperCase()} PLAN</div>
+              <h3>{plan.price}<small>{plan.period || ""}</small></h3>
+              <p>{plan.description}</p>
+              <div className="plan-divider" />
+              {plan.features.map((feature) => (
+                <div className="plan-feature" key={feature}>
+                  <span>✓</span> {feature}
+                </div>
+              ))}
+              <a className={`button ${plan.featured ? "button-orange" : "button-outline"}`} href="#join">
+                Choose {plan.name} ↗
+              </a>
             </article>
           ))}
         </div>
-
-        <p className="membership-note">
-          Memberships are intended for property owners and brokers.
-          All plans and prices are proposed and subject to final launch terms.
+        <p className="demo-note">
+          Membership display only. Payment and listing limits will be connected
+          after the plans and payment gateway are configured.
         </p>
       </section>
 
-      <section className="listing-section">
-        <div className="listing-icon"><Building2 size={30}/></div>
-        <p className="eyebrow">FOR OWNERS & BROKERS</p>
-        <h2>Have a property<br/><em>worth discovering?</em></h2>
-        <p>Join our growing property network and showcase your listings.</p>
-        <a href="#membership" className="primary-btn">Explore memberships <ArrowRight size={17}/></a>
-      </section>
-
-      <section className="benefits">
-        <div><Camera/><h3>Showcase beautifully</h3><p>Present your property with rich photography.</p></div>
-        <div><ShieldCheck/><h3>Build trust</h3><p>Create a professional owner or broker profile.</p></div>
-        <div><Crown/><h3>Grow your reach</h3><p>Choose a plan suited to your listing needs.</p></div>
-      </section>
-
-      <footer id="contact">
-        <div className="footer-top">
-          <a href="#" className="brand"><span className="brand-icon">P</span> PROPERTY EXPERTO<span className="brand-dot">.</span></a>
-          <a href="#membership">Become a member <ArrowUpRight size={15}/></a>
+      <section className="advertise-section" id="advertise">
+        <div>
+          <div className="eyebrow light-eyebrow">FOR DEVELOPERS & BRANDS</div>
+          <h2>Make your next project <em>impossible to miss.</em></h2>
+          <p>
+            Reach people actively exploring property. Promote projects,
+            showcase developments and create meaningful visibility.
+          </p>
+          <a className="button button-orange" href="mailto:hello@propertyexperto.in">
+            Discuss advertising ↗
+          </a>
         </div>
-        <div className="footer-bottom">
-          <span>© 2026 Property Experto. All rights reserved.</span>
-          <span>GURGAON · INDIA</span>
+        <div className="advertise-mark">PE<span>®</span></div>
+      </section>
+
+      <section className="join-section" id="join">
+        <div className="eyebrow">YOUR NEXT MOVE STARTS HERE</div>
+        <h2>Let's find your <em>place in property.</em></h2>
+        <p>Whether you're searching, listing or building, there's room for you here.</p>
+        <a className="button button-dark" href="mailto:hello@propertyexperto.in">
+          Get in touch ↗
+        </a>
+      </section>
+
+      <footer className="footer">
+        <div className="brand footer-brand">
+          PROPERTY<span>EXPERTO</span>
+          <small>PROPERTY. WITH PERSPECTIVE.</small>
+        </div>
+        <p>© 2026 Property Experto. All rights reserved.</p>
+        <div>
+          <a href="/buy">Buy</a>
+          <a href="/rent">Rent</a>
+          <a href="#membership">Membership</a>
+          <a href="#advertise">Advertise</a>
         </div>
       </footer>
-
-      {selectedPlan && (
-        <div className="modal-backdrop" onClick={() => setSelectedPlan(null)}>
-          <div className="membership-modal" onClick={e => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setSelectedPlan(null)}><X/></button>
-            <p className="eyebrow">MEMBERSHIP ENQUIRY</p>
-            <h2>Choose <em>{selectedPlan}</em></h2>
-            <p>Tell us a little about yourself. Our membership team can help you get started.</p>
-            <form action="mailto:hello@propertyexperto.in" method="get" encType="text/plain">
-              <label>Your name</label>
-              <input required name="name" value={name} onChange={e => setName(e.target.value)} placeholder="Full name"/>
-              <label>Email address</label>
-              <input required type="email" name="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com"/>
-              <label>I am a</label>
-              <select value={role} onChange={e => setRole(e.target.value)}>
-                <option>Property Owner</option>
-                <option>Real Estate Broker</option>
-                <option>Property Agency</option>
-              </select>
-              <input type="hidden" name="membership" value={selectedPlan}/>
-              <button className="plan-btn filled" type="submit">Send membership enquiry <ArrowRight size={16}/></button>
-            </form>
-            <p className="modal-note">Online payments will be enabled after payment gateway setup.</p>
-          </div>
-        </div>
-      )}
     </main>
   );
 }
-
-<section className="explore-section" id="explore">
-  <div className="explore-heading">
-    <div>
-      <p className="eyebrow">CURATED FOR THE WAY YOU LIVE</p>
-      <h2>Spaces worth<br/><em>exploring.</em></h2>
-    </div>
-    <p>From architectural masterpieces to beautiful everyday homes, discover spaces that inspire a different way of living.</p>
-  </div>
-
-  <div className="explore-categories">
-    <a href="#explore">All spaces ↗</a>
-    <a href="#luxury">Luxury villas</a>
-    <a href="#apartments">Apartments</a>
-    <a href="#penthouse">Penthouses</a>
-    <a href="#commercial">Commercial</a>
-  </div>
-
-  <div className="explore-grid">
-    <article className="explore-card explore-large" id="luxury">
-      <div className="explore-photo photo-villa">
-        <span className="photo-tag">SIGNATURE COLLECTION</span>
-        <span className="photo-arrow">↗</span>
-      </div>
-      <div className="explore-info">
-        <div><span>01 / VILLAS</span><h3>Live beyond ordinary.</h3></div>
-        <p>Explore luxury homes</p>
-      </div>
-    </article>
-
-    <article className="explore-card" id="apartments">
-      <div className="explore-photo photo-apartment">
-        <span className="photo-arrow">↗</span>
-      </div>
-      <div className="explore-info">
-        <div><span>02 / APARTMENTS</span><h3>Elevated everyday living.</h3></div>
-      </div>
-    </article>
-
-    <article className="explore-card" id="penthouse">
-      <div className="explore-photo photo-penthouse">
-        <span className="photo-arrow">↗</span>
-      </div>
-      <div className="explore-info">
-        <div><span>03 / PENTHOUSES</span><h3>Above the expected.</h3></div>
-      </div>
-    </article>
-
-    <article className="explore-card explore-wide" id="commercial">
-      <div className="explore-photo photo-commercial">
-        <span className="photo-arrow">↗</span>
-      </div>
-      <div className="explore-info">
-        <div><span>04 / COMMERCIAL</span><h3>Make room for ambition.</h3></div>
-        <p>Discover business spaces</p>
-      </div>
-    </article>
-  </div>
-
-  <div className="explore-bottom">
-    <span>PROPERTY EXPERTO — DISCOVER SOMETHING DIFFERENT</span>
-    <span>GURGAON · INDIA</span>
-  </div>
-</section>
