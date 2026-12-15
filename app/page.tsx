@@ -3,527 +3,215 @@
 
 import { useState } from "react";
 import {
-  ArrowUpRight,
   ArrowRight,
-  Search,
-  MapPin,
-  Heart,
+  ArrowUpRight,
+  Check,
+  CheckCircle2,
+  Crown,
   Menu,
   X,
-  Play,
-  ChevronDown,
-  MoveUpRight,
-  Instagram,
+  Building2,
+  Camera,
+  ShieldCheck,
+  Sparkles,
 } from "lucide-react";
 
-const properties = [
+const plans = [
   {
-    id: 1,
-    name: "The Estate at DLF",
-    location: "Sector 54, Golf Course Road",
-    price: "₹8.5 Cr",
-    type: "Luxury Residence",
-    beds: "4 Beds",
-    baths: "5 Baths",
-    area: "4,200 sq.ft.",
-    image:
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
-    tag: "Editor's Choice",
+    name: "Starter",
+    price: "999",
+    listings: "1 active listing",
+    photos: "10 photos per property",
+    features: [
+      "Personal owner or broker profile",
+      "Customer enquiries",
+      "Property photo uploads",
+      "Standard listing visibility",
+      "Basic listing management",
+    ],
   },
   {
-    id: 2,
-    name: "The Glass House",
-    location: "Sector 42, Gurgaon",
-    price: "₹12 Cr",
-    type: "Contemporary Villa",
-    beds: "5 Beds",
-    baths: "6 Baths",
-    area: "5,800 sq.ft.",
-    image:
-      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85",
-    tag: "Private Collection",
+    name: "Professional",
+    price: "2,499",
+    listings: "10 active listings",
+    photos: "20 photos per property",
+    popular: true,
+    features: [
+      "Professional broker profile",
+      "Customer enquiry management",
+      "Multiple photo uploads",
+      "Featured listing eligibility",
+      "Priority listing support",
+      "Performance insights",
+    ],
   },
   {
-    id: 3,
-    name: "Aravalli Heights",
-    location: "Sector 59, Gurgaon",
-    price: "₹5.2 Cr",
-    type: "Sky Residence",
-    beds: "3 Beds",
-    baths: "4 Baths",
-    area: "2,950 sq.ft.",
-    image:
-      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85",
-    tag: "New Arrival",
+    name: "Elite",
+    price: "4,999",
+    listings: "30 active listings",
+    photos: "30 photos per property",
+    features: [
+      "Premium business profile",
+      "Advanced enquiry management",
+      "Multiple photo uploads",
+      "Premium visibility eligibility",
+      "Priority support",
+      "Advanced listing insights",
+      "Premium placement eligibility",
+    ],
   },
 ];
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState("Buy");
-  const [search, setSearch] = useState("");
-  const [favorites, setFavorites] = useState<number[]>([]);
-  const [selectedProperty, setSelectedProperty] = useState<
-    (typeof properties)[number] | null
-  >(null);
-  const [mobileMenu, setMobileMenu] = useState(false);
-  const [showEnquiry, setShowEnquiry] = useState(false);
-
-  const toggleFavorite = (id: number) => {
-    setFavorites((current) =>
-      current.includes(id)
-        ? current.filter((item) => item !== id)
-        : [...current, id]
-    );
-  };
-
-  const filteredProperties = properties.filter((property) =>
-    `${property.name} ${property.location} ${property.type}`
-      .toLowerCase()
-      .includes(search.toLowerCase())
-  );
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
+  const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
+  const [role, setRole] = useState("Property Owner");
 
   return (
     <main>
       <nav className="navbar">
         <a href="#" className="brand">
-          PROPERTY<span>.</span>EXPERTO
+          <span className="brand-icon">P</span>
+          PROPERTY EXPERTO<span className="brand-dot">.</span>
         </a>
 
-        <div className={`nav-links ${mobileMenu ? "nav-open" : ""}`}>
-          <a href="#properties" onClick={() => setMobileMenu(false)}>Discover</a>
-          <a href="#experience" onClick={() => setMobileMenu(false)}>The Experience</a>
-          <a href="#membership" onClick={() => setMobileMenu(false)}>Membership</a>
-          <a href="#about" onClick={() => setMobileMenu(false)}>About Us</a>
+        <div className={`nav-links ${menuOpen ? "open" : ""}`}>
+          <a href="#properties" onClick={() => setMenuOpen(false)}>Properties</a>
+          <a href="#membership" onClick={() => setMenuOpen(false)}>Membership</a>
+          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
         </div>
 
-        <div className="nav-right">
-          <button className="nav-contact" onClick={() => setShowEnquiry(true)}>
-            List your property <ArrowUpRight size={15} />
-          </button>
-          <button
-            className="menu-button"
-            onClick={() => setMobileMenu(!mobileMenu)}
-            aria-label="Toggle navigation"
-          >
-            {mobileMenu ? <X /> : <Menu />}
-          </button>
-        </div>
+        <a href="#membership" className="nav-cta">List your property <ArrowUpRight size={16}/></a>
+        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)}>
+          {menuOpen ? <X/> : <Menu/>}
+        </button>
       </nav>
 
-      <section className="hero">
-        <img
-          className="hero-image"
-          src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=90"
-          alt="Luxury contemporary residence"
-        />
-        <div className="hero-shade" />
-
-        <div className="hero-topline">
-          <span>INDEPENDENT PROPERTY DISCOVERY</span>
+      <section className="hero" id="properties">
+        <div className="hero-content">
+          <p className="eyebrow">REAL ESTATE, REIMAGINED</p>
+          <h1>Find a place<br/>to <em>belong.</em></h1>
+          <p className="hero-description">
+            Discover exceptional properties. Connect with trusted owners
+            and brokers. Experience real estate differently.
+          </p>
+          <div className="hero-actions">
+            <a href="#membership" className="primary-btn">List your property <ArrowRight size={17}/></a>
+            <a href="#about" className="text-btn">Discover more ↗</a>
+          </div>
+        </div>
+        <div className="hero-image">
+          <div className="hero-image-label">A NEW PERSPECTIVE ON PROPERTY</div>
+        </div>
+        <div className="hero-bottom">
+          <span>01 — DISCOVER</span>
           <span>GURGAON · INDIA</span>
         </div>
-
-        <div className="hero-content">
-          <div className="eyebrow">
-            <span className="eyebrow-line" />
-            A DIFFERENT WAY TO FIND HOME
-          </div>
-
-          <h1>
-            Space to live.
-            <br />
-            <em>Room to dream.</em>
-          </h1>
-
-          <p>
-            Discover extraordinary properties, thoughtfully curated for
-            people who expect more from the places they call home.
-          </p>
-
-          <div className="hero-actions">
-            <a href="#properties" className="button-orange">
-              Explore properties <ArrowUpRight size={17} />
-            </a>
-            <a href="#experience" className="hero-text-link">
-              Discover our approach <ArrowRight size={16} />
-            </a>
-          </div>
-        </div>
-
-        <div className="hero-bottom">
-          <span>01 / 03</span>
-          <span className="hero-bottom-line" />
-          <span>THE ART OF FINDING HOME</span>
-        </div>
-
-        <div className="hero-side-note">PROPERTY, REIMAGINED.</div>
       </section>
 
-      <section className="search-wrap">
-        <div className="search-box">
-          <div className="search-heading">
-            <span>YOUR NEXT CHAPTER</span>
-            <p>Find a place that feels like you.</p>
-          </div>
-
-          <div className="search-tabs">
-            {["Buy", "Rent", "Commercial"].map((tab) => (
-              <button
-                key={tab}
-                className={activeTab === tab ? "active" : ""}
-                onClick={() => setActiveTab(tab)}
-              >
-                {tab}
-              </button>
-            ))}
-          </div>
-
-          <div className="search-controls">
-            <div className="search-field location-field">
-              <label>LOCATION</label>
-              <div className="field-content">
-                <MapPin size={17} />
-                <input
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Area, neighbourhood or project"
-                />
-              </div>
-            </div>
-
-            <div className="search-field">
-              <label>PROPERTY TYPE</label>
-              <div className="field-content">
-                <select defaultValue="Any property">
-                  <option>Any property</option>
-                  <option>Apartment</option>
-                  <option>Independent house</option>
-                  <option>Villa</option>
-                  <option>Commercial</option>
-                </select>
-                <ChevronDown size={15} />
-              </div>
-            </div>
-
-            <div className="search-field">
-              <label>PRICE RANGE</label>
-              <div className="field-content">
-                <select defaultValue="Any budget">
-                  <option>Any budget</option>
-                  <option>Under ₹1 Cr</option>
-                  <option>₹1 Cr – ₹3 Cr</option>
-                  <option>₹3 Cr – ₹5 Cr</option>
-                  <option>₹5 Cr+</option>
-                </select>
-                <ChevronDown size={15} />
-              </div>
-            </div>
-
-            <a href="#properties" className="search-submit">
-              <Search size={18} /> Search
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="intro-strip" id="about">
-        <div className="intro-label">01 — OUR POINT OF VIEW</div>
+      <section className="intro" id="about">
+        <p className="eyebrow">THE PROPERTY EXPERTO EXPERIENCE</p>
+        <h2>Real estate deserves<br/>a <em>better experience.</em></h2>
         <p>
-          Real estate is more than square footage.
-          <span> It's how a place makes you feel.</span>
+          A modern property marketplace designed to bring buyers,
+          renters, owners and brokers together.
         </p>
-        <div className="intro-mark">PE.</div>
       </section>
 
-      <section className="properties-section" id="properties">
-        <div className="section-top">
+      <section className="membership" id="membership">
+        <div className="section-heading">
           <div>
-            <div className="eyebrow dark-eyebrow">
-              <span className="eyebrow-line" />
-              THE PROPERTY EDIT
-            </div>
-            <h2>
-              Places worth
-              <br />
-              <em>looking closer.</em>
-            </h2>
+            <p className="eyebrow">GROW WITH PROPERTY EXPERTO</p>
+            <h2>Your properties.<br/><em>Your potential.</em></h2>
           </div>
-          <div className="section-aside">
-            <p>
-              A considered selection of exceptional spaces.
-              Discover your next address.
-            </p>
-            <a href="#properties" className="underlined-link">
-              View collection <ArrowUpRight size={16} />
-            </a>
-          </div>
+          <p className="section-description">
+            Put your properties in front of people looking for their
+            next home or investment. Choose a membership that suits
+            your business.
+          </p>
         </div>
 
-        <div className="property-grid">
-          {filteredProperties.map((property, index) => (
-            <article className="property-card" key={property.id}>
-              <div
-                className="property-photo"
-                onClick={() => setSelectedProperty(property)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") setSelectedProperty(property);
-                }}
-              >
-                <img src={property.image} alt={property.name} />
-                <span className="property-tag">{property.tag}</span>
-                <span className="property-number">0{index + 1}</span>
-                <button
-                  className={`favorite-button ${
-                    favorites.includes(property.id) ? "is-favorite" : ""
-                  }`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    toggleFavorite(property.id);
-                  }}
-                  aria-label="Save property"
-                >
-                  <Heart
-                    size={18}
-                    fill={favorites.includes(property.id) ? "currentColor" : "none"}
-                  />
-                </button>
-                <span className="photo-arrow"><ArrowUpRight size={20} /></span>
+        <div className="plans">
+          {plans.map((plan, index) => (
+            <article className={`plan-card ${plan.popular ? "featured" : ""}`} key={plan.name}>
+              {plan.popular && <div className="popular-tag"><Sparkles size={13}/> MOST POPULAR</div>}
+              <div className="plan-number">0{index + 1} / MEMBERSHIP</div>
+              <h3>{plan.name}</h3>
+              <div className="price">
+                <span>₹</span>{plan.price}
+                <small> / month</small>
               </div>
-
-              <div className="property-details">
-                <div className="property-type">{property.type}</div>
-                <h3>{property.name}</h3>
-                <div className="property-location">
-                  <MapPin size={13} /> {property.location}
-                </div>
-                <div className="property-meta">
-                  <span>{property.beds}</span>
-                  <span>{property.baths}</span>
-                  <span>{property.area}</span>
-                </div>
-                <div className="property-price-row">
-                  <strong>{property.price}</strong>
-                  <button onClick={() => setSelectedProperty(property)}>
-                    Discover <ArrowUpRight size={16} />
-                  </button>
-                </div>
-              </div>
+              <p className="plan-summary">{plan.listings} · {plan.photos}</p>
+              <div className="plan-divider"/>
+              <ul>
+                {plan.features.map(feature => (
+                  <li key={feature}><Check size={16}/>{feature}</li>
+                ))}
+              </ul>
+              <button className={plan.popular ? "plan-btn filled" : "plan-btn"}
+                onClick={() => setSelectedPlan(plan.name)}>
+                Choose {plan.name} <ArrowUpRight size={16}/>
+              </button>
             </article>
           ))}
         </div>
 
-        {filteredProperties.length === 0 && (
-          <div className="empty-state">
-            No sample properties match that search. Try another location.
-          </div>
-        )}
-
-        <div className="collection-bottom">
-          <span>CURATED WITH INTENTION. DISCOVERED WITH EASE.</span>
-          <span>GURGAON COLLECTION — 2026</span>
-        </div>
+        <p className="membership-note">
+          Memberships are intended for property owners and brokers.
+          All plans and prices are proposed and subject to final launch terms.
+        </p>
       </section>
 
-      <section className="experience-section" id="experience">
-        <div className="experience-image-wrap">
-          <img
-            src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1400&q=85"
-            alt="Beautiful modern home interior"
-          />
-          <div className="image-caption">A NEW PERSPECTIVE ON PROPERTY</div>
-          <button className="play-button" aria-label="Experience preview">
-            <Play size={19} fill="currentColor" />
-          </button>
-        </div>
-
-        <div className="experience-copy">
-          <div className="eyebrow">
-            <span className="eyebrow-line" />
-            BEYOND THE FRONT DOOR
-          </div>
-          <h2>
-            Don't just see
-            <br />
-            a property.
-            <br />
-            <em>Experience it.</em>
-          </h2>
-          <p>
-            The best decisions begin with a better perspective. We envision
-            a more immersive way to explore spaces — from the first glance
-            to the smallest detail.
-          </p>
-          <a href="#properties" className="button-orange">
-            Explore the collection <ArrowUpRight size={17} />
-          </a>
-          <div className="experience-note">
-            <span>02 / IMMERSIVE DISCOVERY</span>
-            <span>DESIGNED AROUND YOU</span>
-          </div>
-        </div>
+      <section className="listing-section">
+        <div className="listing-icon"><Building2 size={30}/></div>
+        <p className="eyebrow">FOR OWNERS & BROKERS</p>
+        <h2>Have a property<br/><em>worth discovering?</em></h2>
+        <p>Join our growing property network and showcase your listings.</p>
+        <a href="#membership" className="primary-btn">Explore memberships <ArrowRight size={17}/></a>
       </section>
 
-      <section className="manifesto-section">
-        <div className="manifesto-number">03 — THE EXPERTO STANDARD</div>
-        <div className="manifesto-content">
-          <span className="manifesto-quote">“</span>
-          <h2>
-            Good spaces are found.
-            <br />
-            <em>Great ones are felt.</em>
-          </h2>
-          <p>
-            Less noise. More perspective. A more considered way to discover
-            the spaces that shape your life.
-          </p>
-        </div>
-        <div className="manifesto-stamp">PE / EST. 2026</div>
+      <section className="benefits">
+        <div><Camera/><h3>Showcase beautifully</h3><p>Present your property with rich photography.</p></div>
+        <div><ShieldCheck/><h3>Build trust</h3><p>Create a professional owner or broker profile.</p></div>
+        <div><Crown/><h3>Grow your reach</h3><p>Choose a plan suited to your listing needs.</p></div>
       </section>
 
-      <section className="membership-section" id="membership">
-        <div className="membership-top">
-          <div>
-            <div className="eyebrow dark-eyebrow">
-              <span className="eyebrow-line" />
-              A MORE PERSONAL EXPERIENCE
-            </div>
-            <h2>
-              Access, with
-              <br />
-              <em>intention.</em>
-            </h2>
-          </div>
-          <p>
-            A future membership experience designed to make discovering,
-            showcasing and managing property more rewarding.
-          </p>
+      <footer id="contact">
+        <div className="footer-top">
+          <a href="#" className="brand"><span className="brand-icon">P</span> PROPERTY EXPERTO<span className="brand-dot">.</span></a>
+          <a href="#membership">Become a member <ArrowUpRight size={15}/></a>
         </div>
-
-        <div className="membership-panel">
-          <div className="membership-panel-copy">
-            <span>THE EXPERTO CIRCLE</span>
-            <h3>Closer to the places that move you.</h3>
-            <p>
-              Be part of a more thoughtful property experience. Get updates
-              as new platform features and membership options become available.
-            </p>
-            <button className="button-orange" onClick={() => setShowEnquiry(true)}>
-              Register your interest <ArrowUpRight size={17} />
-            </button>
-          </div>
-          <div className="membership-panel-image">
-            <img
-              src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1100&q=85"
-              alt="Luxury modern home"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="contact-section">
-        <div className="eyebrow">
-          <span className="eyebrow-line" />
-          YOUR NEXT ADDRESS STARTS HERE
-        </div>
-        <h2>
-          Let's find
-          <br />
-          <em>your somewhere.</em>
-        </h2>
-        <button className="button-orange" onClick={() => setShowEnquiry(true)}>
-          Start a conversation <ArrowUpRight size={17} />
-        </button>
-      </section>
-
-      <footer className="footer">
-        <div className="footer-main">
-          <div className="footer-brand">
-            <a href="#" className="brand footer-logo">
-              PROPERTY<span>.</span>EXPERTO
-            </a>
-            <p>
-              A fresh perspective on property.
-              <br />
-              Discover a place that feels like yours.
-            </p>
-            <a className="social-link" href="https://instagram.com" target="_blank" rel="noreferrer">
-              <Instagram size={17} /> Instagram
-            </a>
-          </div>
-
-          <div className="footer-column">
-            <span>EXPLORE</span>
-            <a href="#properties">Buy property</a>
-            <a href="#properties">Rent property</a>
-            <a href="#properties">Commercial</a>
-          </div>
-
-          <div className="footer-column">
-            <span>EXPERTO</span>
-            <a href="#about">Our approach</a>
-            <a href="#experience">The experience</a>
-            <a href="#membership">Membership</a>
-          </div>
-
-          <div className="footer-column">
-            <span>GET IN TOUCH</span>
-            <a href="mailto:hello@propertyexperto.in">hello@propertyexperto.in</a>
-            <a href="#about">Gurgaon, India</a>
-            <button onClick={() => setShowEnquiry(true)}>List your property</button>
-          </div>
-        </div>
-
         <div className="footer-bottom">
-          <span>© 2026 PROPERTY EXPERTO. ALL RIGHTS RESERVED.</span>
-          <span>MADE FOR THE WAY YOU WANT TO LIVE.</span>
-          <a href="#">BACK TO TOP ↑</a>
+          <span>© 2026 Property Experto. All rights reserved.</span>
+          <span>GURGAON · INDIA</span>
         </div>
       </footer>
 
-      {selectedProperty && (
-        <div className="modal-backdrop" onClick={() => setSelectedProperty(null)}>
-          <div className="property-modal" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setSelectedProperty(null)}>
-              <X size={20} />
-            </button>
-            <img src={selectedProperty.image} alt={selectedProperty.name} />
-            <div className="modal-content">
-              <span className="property-type">{selectedProperty.type}</span>
-              <h2>{selectedProperty.name}</h2>
-              <p><MapPin size={15} /> {selectedProperty.location}</p>
-              <strong>{selectedProperty.price}</strong>
-              <p className="modal-disclaimer">
-                This is an illustrative sample listing for the website design.
-                Property details and pricing have not been verified.
-              </p>
-              <button className="button-orange" onClick={() => {
-                setSelectedProperty(null);
-                setShowEnquiry(true);
-              }}>
-                Enquire about this property <ArrowUpRight size={16} />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {showEnquiry && (
-        <div className="modal-backdrop" onClick={() => setShowEnquiry(false)}>
-          <div className="enquiry-modal" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setShowEnquiry(false)}>
-              <X size={20} />
-            </button>
-            <div className="eyebrow dark-eyebrow">LET'S CONNECT</div>
-            <h2>Start a conversation.</h2>
-            <p>
-              This enquiry form is currently a visual demo. Contact
-              hello@propertyexperto.in to get in touch.
-            </p>
-            <a className="button-orange" href="mailto:hello@propertyexperto.in">
-              Email Property Experto <ArrowUpRight size={16} />
-            </a>
+      {selectedPlan && (
+        <div className="modal-backdrop" onClick={() => setSelectedPlan(null)}>
+          <div className="membership-modal" onClick={e => e.stopPropagation()}>
+            <button className="modal-close" onClick={() => setSelectedPlan(null)}><X/></button>
+            <p className="eyebrow">MEMBERSHIP ENQUIRY</p>
+            <h2>Choose <em>{selectedPlan}</em></h2>
+            <p>Tell us a little about yourself. Our membership team can help you get started.</p>
+            <form action="mailto:hello@propertyexperto.in" method="get" encType="text/plain">
+              <label>Your name</label>
+              <input required name="name" value={name} onChange={e => setName(e.target.value)} placeholder="Full name"/>
+              <label>Email address</label>
+              <input required type="email" name="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com"/>
+              <label>I am a</label>
+              <select value={role} onChange={e => setRole(e.target.value)}>
+                <option>Property Owner</option>
+                <option>Real Estate Broker</option>
+                <option>Property Agency</option>
+              </select>
+              <input type="hidden" name="membership" value={selectedPlan}/>
+              <button className="plan-btn filled" type="submit">Send membership enquiry <ArrowRight size={16}/></button>
+            </form>
+            <p className="modal-note">Online payments will be enabled after payment gateway setup.</p>
           </div>
         </div>
       )}
