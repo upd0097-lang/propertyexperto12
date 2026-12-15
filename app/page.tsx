@@ -218,3 +218,67 @@ export default function Home() {
     </main>
   );
 }
+
+<section className="explore-section" id="explore">
+  <div className="explore-heading">
+    <div>
+      <p className="eyebrow">CURATED FOR THE WAY YOU LIVE</p>
+      <h2>Spaces worth<br/><em>exploring.</em></h2>
+    </div>
+    <p>From architectural masterpieces to beautiful everyday homes, discover spaces that inspire a different way of living.</p>
+  </div>
+
+  <div className="explore-categories">
+    <a href="#explore">All spaces ↗</a>
+    <a href="#luxury">Luxury villas</a>
+    <a href="#apartments">Apartments</a>
+    <a href="#penthouse">Penthouses</a>
+    <a href="#commercial">Commercial</a>
+  </div>
+
+  <div className="explore-grid">
+    <article className="explore-card explore-large" id="luxury">
+      <div className="explore-photo photo-villa">
+        <span className="photo-tag">SIGNATURE COLLECTION</span>
+        <span className="photo-arrow">↗</span>
+      </div>
+      <div className="explore-info">
+        <div><span>01 / VILLAS</span><h3>Live beyond ordinary.</h3></div>
+        <p>Explore luxury homes</p>
+      </div>
+    </article>
+
+    <article className="explore-card" id="apartments">
+      <div className="explore-photo photo-apartment">
+        <span className="photo-arrow">↗</span>
+      </div>
+      <div className="explore-info">
+        <div><span>02 / APARTMENTS</span><h3>Elevated everyday living.</h3></div>
+      </div>
+    </article>
+
+    <article className="explore-card" id="penthouse">
+      <div className="explore-photo photo-penthouse">
+        <span className="photo-arrow">↗</span>
+      </div>
+      <div className="explore-info">
+        <div><span>03 / PENTHOUSES</span><h3>Above the expected.</h3></div>
+      </div>
+    </article>
+
+    <article className="explore-card explore-wide" id="commercial">
+      <div className="explore-photo photo-commercial">
+        <span className="photo-arrow">↗</span>
+      </div>
+      <div className="explore-info">
+        <div><span>04 / COMMERCIAL</span><h3>Make room for ambition.</h3></div>
+        <p>Discover business spaces</p>
+      </div>
+    </article>
+  </div>
+
+  <div className="explore-bottom">
+    <span>PROPERTY EXPERTO — DISCOVER SOMETHING DIFFERENT</span>
+    <span>GURGAON · INDIA</span>
+  </div>
+</section>
